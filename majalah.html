@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Genesis Biz - Koleksi Majalah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quando&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <img src="GENESISs.png" alt="logo" class="logo">
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="majalah.html" class="nav-link active">Majalah</a>
+        <a href="tentang.html" class="nav-link">Tentang Kami</a>
+        <a href="prudent.html" class="nav-link">Prudent</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero small-hero gradient-block">
+    <div class="container hero-inner-col">
+      <div>
+        <h2 class="hero-title small">KOLEKSI MAJALAH DIGITAL</h2>
+        <p class="hero-sub small">Jelajahi Koleksi Majalah Kami</p>
+        <a href="#" class="btn-outline">Mulai Baca</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container content-list">
+    <article class="mag-item">
+      <div class="mag-thumb"><img src="cover.png" class="team-photo"></div>
+      <div class="mag-body">
+        <h3 class="mag-title">Dari Segelas Usaha Ke Masa Depan</h3>
+        <p>Buku Ini Berisi Tentang Cerita UMKM Edukasi, Motivasi Seputar Bisnis.</p>
+        <button class="btn-filled btn-read">Baca Sekarang</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="socials">
+        <img src="ig.png" alt="" class="icon"> <span>genesis biz</span><br>
+        <img src="ytt.png" alt="" class="icon"> <span>Genesis Biz</span><br>
+        <img src="fcb.png" alt="" class="icon"> <span>Genesis Biz</span>
+    </div>
+    <div class="footer-location">
+  <h3>Lokasi</h3>
+
+<!-- Google Maps Iframe -->
+<iframe class="map"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.5547910756122!2d106.66672117499014!3d-6.190277493797334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f905c0937e3d%3A0x10dc89c06fe5a8ae!2sSMK%20Prudent%20School%20Kota%20Tangerang%20(Official)!5e0!3m2!1sid!2sid!4v1764832165727!5m2!1sid!2sid"
+    width="100%" height="250" style="border:0; border-radius:10px;"
+    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+<p class="address">
+    Jl. Tugu Karya I No.1A No 256, RT.005/RW.003, Poris Plawad Utara,
+    Kec. Cipondoh, Kota Tangerang, Banten
+</p>
+
+</div>
+
+  </div>
+</footer>
+
+  <!-- MODAL FLIPBOOK -->
+  <div class="flipbook-modal" id="flipbookModal">
+    <div class="flipbook-content">
+      <button class="close-flipbook" id="closeFlipbook">✕</button>
+      <iframe 
+        id="flipbookFrame"
+        allowfullscreen="allowfullscreen"
+        allow="clipboard-write"
+        scrolling="no"
+        src=""
+        frameborder="0">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- SCRIPT DIPINDAHKAN KE SINI -->
+  <script>
+  document.querySelectorAll('.btn-read').forEach(button => {
+      button.addEventListener('click', function() {
+          document.getElementById("flipbookModal").style.display = "flex";
+          document.getElementById("flipbookFrame").src =
+          "https://heyzine.com/flip-book/e653b28243.html";
+      });
+  });
+
+  document.getElementById("closeFlipbook").addEventListener('click', function() {
+      document.getElementById("flipbookModal").style.display = "none";
+      document.getElementById("flipbookFrame").src = "";
+  });
+  </script>
+
+</body>
+</html>

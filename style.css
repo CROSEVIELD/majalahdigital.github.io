@@ -1,0 +1,630 @@
+/* Global */
+:root{
+  --gradient: linear-gradient(99.46deg, #3F94AB 42.86%, #078A72 92.26%);
+  --brand: #3F94AB;
+  --dark: #0d5f5b;
+  --container-w: 1140px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; font-family:'Quando', serif; color:var(--brand); background:#fff}
+.container{width:1140px; max-width:calc(100% - 40px); margin:0 auto}
+
+/* HEADER */
+.site-header{background:#fff; border-radius:0 0 12px 12px; position:sticky; top:0; z-index:50; box-shadow:0 1px 0 rgba(0,0,0,0.06)}
+.header-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+.logo{height:100px; width:auto}
+
+/* NAV */
+.nav{display:flex; gap:18px}
+.nav-link{
+  display:inline-block;
+  padding:10px 28px;
+  border-radius:12px;
+  text-decoration:none;
+  font-size:18px;
+  color:var(--brand);
+  border:2px solid var(--brand);
+  background:#fff;
+}
+.nav-link.active{ background:var(--brand); color:#fff; border-color:var(--brand)}
+
+/* HERO (big with gradient) */
+.hero{
+  background:var(--gradient);
+  border-radius:16px;
+  margin:20px auto;
+  padding:34px 0;
+  color:#fff;
+}
+.hero-inner{display:flex; align-items:center; justify-content:space-between; gap:30px}
+.hero-text{max-width:680px}
+.hero-title{
+  font-family:'Quando', serif;
+  font-weight:400; /* user said 400 */
+  font-size:48px; /* as requested */
+  line-height:100%; /* 100% of 48px => 48px */
+  margin:6px 0 10px 0;
+  color:#fff;
+}
+.hero-sub{font-size:16px; opacity:0.95; max-width:520px}
+
+.hero-art {
+  height: 300px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+
+/* smaller hero used on other pages */
+.small-hero{padding:38px 0}
+.hero-inner-col{display:flex; align-items:center; gap:24px}
+
+/* Buttons */
+.btn-outline{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:10px;
+  background:#fff;
+  color:var(--brand);
+  border:1px solid rgba(255,255,255,0.6);
+  text-decoration:none;
+  font-weight:600;
+}
+.btn-filled{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:10px;
+  background:var(--brand);
+  color:#fff;
+  text-decoration:none;
+}
+
+/* Blocks (white and gradient alternation) */
+.block{margin:28px auto; border-radius:12px; overflow:visible; padding:28px 0}
+.white-block{background:#fff; box-shadow:0 1px 0 rgba(0,0,0,0.04)}
+.gradient-block{background:var(--gradient); color:#fff}
+
+/* Reusable grid: left image or right image */
+.block-inner{display:grid; grid-template-columns: 420px 1fr; gap:32px; align-items:center; padding:20px}
+.grid-right-image{grid-template-columns: 1fr 420px}
+.block-image{width:100%; height:320px; object-fit:cover; border-radius:12px; background:#eee}
+
+/* titles & paragraph block */
+.block-title{font-size:32px; margin:0 0 12px 0; color:var(--brand)}
+.gradient-block .block-title.white{color:#fff}
+.block-paragraph{font-size:18px; line-height:1.6; color:var(--brand); opacity:0.95}
+.gradient-block .block-paragraph.white{color:#fff; opacity:0.95}
+
+/* Footer */
+.site-footer{background:var(--gradient); color:#fff; padding:40px 0; border-top:1px solid rgba(0,0,0,0.06)}
+.footer-inner{display:flex; gap:20px; align-items:flex-start; justify-content:space-between; padding:10px 0}
+.socials{font-size:18px}
+.icon{width:70px; vertical-align:middle; margin-right:10px}
+.map{width:280px; border-radius:8px; display:block}
+.address{font-size:14px; opacity:0.95; max-width:320px}
+
+/* lists and cards on majalah/prudent pages */
+.content-list{padding:28px 0; display:block}
+.mag-item{display:flex; gap:28px; margin-bottom:36px; align-items:center}
+.mag-thumb{width:190px; height:260px; background: #3f94ab; border-radius:8px}
+.mag-body{flex:1}
+.mag-title{color:var(--brand); font-size:24px; margin:0 0 8px 0}
+
+/* prudent page */
+.prudent-grid{display:flex; flex-direction:column; gap:48px; padding:28px 0}
+.pr-thumb{width:320px; height:320px; background:#3f94ab; border-radius:8px}
+
+/* Responsive: scale down nicely on narrow screens */
+@media (max-width:900px){
+  .container{width:92%}
+  .block-inner{grid-template-columns: 1fr; padding:18px}
+  .grid-right-image .block-image,
+  .grid-left-image .block-image{height:240px}
+  .hero-inner{flex-direction:column; gap:18px; text-align:left}
+  .nav{gap:8px}
+  .nav-link{padding:8px 14px; font-size:16px}
+  .logo{height:42px}
+}
+
+/* SECTION ARTICLE LAYOUT */
+.article-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.article-section.reverse {
+    direction: rtl;
+}
+
+.article-section.reverse > * {
+    direction: ltr;
+}
+
+.article-section h2 {
+    font-family: 'Quando', serif;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.article-section p {
+    font-family: 'Quando', serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.article-img {
+    width: 100%;
+    height: 300px;
+    background: #6ea9bc;
+    border-radius: 10px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .article-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .article-section.reverse {
+        direction: ltr;
+    }
+}
+
+.flipbook-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    margin: 60px auto;
+    display: flex;
+    justify-content: center;
+}
+
+.fp-iframe {
+    width: 100%;
+    height: 650px; /* Flipbook fullscreen seperti pilihan kamu */
+    border-radius: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .fp-iframe {
+        height: 450px;
+    }
+}
+
+/* ===== FLIPBOOK MODAL ===== */
+.flipbook-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,.85);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.flipbook-content {
+    position: relative;
+    width: 90%;
+    max-width: 1100px;
+    height: 90%;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    animation: fadeIn 0.3s ease;
+}
+
+.flipbook-content iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.close-flipbook {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: #c62828;
+    border: none;
+    color: white;
+    font-size: 22px;
+    padding: 8px 14px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+    z-index: 10000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .flipbook-content {
+        height: 75%;
+    }
+}
+
+/* Modal animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.95);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+.team-grid {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding: 20px 0;
+}
+
+.team-card {
+  text-align: center;
+  background: #fff;
+  color: var(--brand);
+  padding: 16px;
+  border-radius: 12px;
+  width: 200px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.team-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  background:#eee;
+}
+
+.team-name {
+  font-size: 18px;
+  margin: 10px 0 4px;
+}
+
+.team-role {
+  font-size: 14px;
+  opacity: .8;
+}
+
+.team-grid {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+}
+
+.team-card {
+  text-align: center;
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  width: 200px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.team-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.team-name {
+  font-size: 18px;
+  margin: 12px 0 2px;
+  font-weight: bold;
+}
+
+.team-role {
+  font-size: 14px;
+  opacity: .85;
+  margin: 0;
+}
+
+.team-grid {
+  margin-top: 24px;
+  gap: 36px;
+}
+
+.team-card {
+  background: #fff;
+  border: 1px solid #eee;
+}
+.team-img {
+  height: 250px;
+}
+
+.team-wrapper {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px 40px;
+  justify-items: center;
+}
+
+.team-item {
+  position: relative;
+  width: 240px;
+  text-align: center;
+  color: #fff;
+}
+
+.team-bg {
+  width: 100%;
+  height:290px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  position: absolute;
+  top: 40px;
+  z-index: 1;
+}
+
+.team-photo {
+  width: 180px;
+  height: 260px;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+
+.team-name {
+  margin: 14px 0 2px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.team-role {
+  font-size: 14px;
+  color: #fff;
+  opacity: .9;
+}
+
+/* Mobile responsive */
+@media(max-width:900px){
+  .team-wrapper {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  .team-wrapper {
+    grid-template-columns: repeat(1,1fr);
+  }
+}
+
+.hero-title.small {
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.block.white-block {
+  background: #fff;
+}
+
+.block.gradient-block {
+  background: var(--gradient);
+}
+
+.block-paragraph.white {
+  color:#fff;
+}
+
+/* HERO PRUDENT */
+.hero-prudent {
+    background: linear-gradient(135deg, #066a86, #1da08f);
+    padding: 50px 40px;
+    border-radius: 20px;
+    width: 90%;
+    margin: 30px auto;
+    color: #ffffff;
+}
+.hero-prudent h1 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+.hero-prudent p {
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* SECTION STYLE */
+.section-prudent {
+    width: 85%;
+    margin: 70px auto;
+}
+.section-prudent h2 {
+    font-size: 26px;
+    color: #247B8A;
+    margin-bottom: 20px;
+}
+.section-prudent p {
+    color: #333;
+    line-height: 1.6;
+    font-size: 17px;
+}
+
+/* POSTER GALLERY */
+.poster-gallery {
+    margin-top: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+.poster-gallery img {
+    width: 220px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* TROPHY RESPONSIVE */
+.prestasi-wrapper {
+    position: relative;
+}
+.trophy {
+    width: 120px;
+    position: absolute;
+    z-index: 1;
+}
+.icon-left {
+    left: -20px;
+    top: 20px;
+}
+.icon-right {
+    right: -20px;
+    top: 130px;
+}
+
+@media (max-width: 900px) {
+    .trophy { width: 80px; }
+    .icon-left { left: 0; top: -10px; }
+    .icon-right { right: 0; top: 90px; }
+}
+
+@media (max-width: 600px) {
+    .trophy { display: none; }
+}
+
+/* === PRUDENT PAGE FINAL FIX === */
+
+/* Warna teks = biru brand */
+.section-prudent h2,
+.section-prudent p {
+    color: var(--brand);
+}
+
+/* Perbaikan layout hero agar lebih rapat & proporsional */
+.hero-prudent {
+    background: var(--gradient);
+    padding: 40px 50px;
+    border-radius: 18px;
+    width: 92%;
+    margin: 50px auto 20px;
+    color: #fff;
+}
+.hero-prudent h1 {
+    font-size: 30px;
+    line-height: 1.25;
+}
+.hero-prudent p {
+    font-size: 17px;
+    opacity: .95;
+}
+
+/* Perbaikan Section Jarak */
+.section-prudent {
+    width: 90%;
+    margin: 50px auto;
+}
+.section-prudent h2 {
+    font-size: 28px;
+    margin-bottom: 14px;
+    font-weight: bold;
+}
+
+/* Perbaikan Poster Agar Lebih Menyerupai Figma */
+.poster-gallery img {
+    width: 250px;
+    border-radius: 14px;
+    transition: .25s;
+}
+.poster-gallery img:hover {
+    transform: translateY(-5px);
+}
+
+/* Trophy posisi lebih aman */
+.icon-left {
+    left: -10px;
+    top: 110px;
+}
+.icon-right {
+    right: -10px;
+    top: 260px;
+}
+
+/* Responsive Trophy */
+@media(max-width:992px){
+    .icon-left { top: 40px; }
+    .icon-right { top: 180px; }
+}
+@media(max-width:640px){
+    .trophy { display: none; }
+}
+
+/* Responsive poster */
+@media(max-width:768px){
+    .poster-gallery img { width: 45%; }
+}
+@media(max-width:480px){
+    .poster-gallery img { width: 90%; }
+}
+
+/* ===== TITLE SECTION WITH GREEN GRADIENT ===== */
+.section-prudent h2 {
+    background: var(--gradient);
+    color: #fff !important;
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-size: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.10);
+}
+
+/* Supaya angka 1. dan 2. tetap ikut masuk background */
+.section-prudent h2::before {
+    content: none;
+}
+
+/* Kecilkan jarak paragraf setelah judul */
+.section-prudent p {
+    margin-top: 6px;
+}
+
+/* === FIX JUDUL SECTION PRUDENT SESUAI FIGMA === */
+.section-prudent h2 {
+    background: var(--gradient);
+    color: #ffffff !important;
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 14px;
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.12);
+    line-height: 1.3;
+}
+
+/* Pastikan angka “1.” dan “2.” tetap sejajar di dalam background */
+.section-prudent h2 span {
+    color: #fff !important;
+}
+
+/* TEXT FULL JUSTIFY */
+.section-prudent p {
+    text-align: justify !important;
+    color: var(--brand);
+    line-height: 1.7;
+}
+
+.block-paragraph {
+    text-align: justify !important;
+    color: var(--brand);
+    line-height: 1.7;
+}
+
+.footer-location .map {
+    display: block;
+    margin-top: 6px;
+}
